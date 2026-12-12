@@ -1,0 +1,192 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>苍穹前线 · SKYFRONT</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#245387 url(sky.jpg) center/cover fixed;color:white;font:15px Arial,"Microsoft YaHei",sans-serif;overflow:hidden;--y:#ffda47;--pad:4vw}
+canvas{position:fixed;inset:0;touch-action:none}#view{cursor:grab}#view:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;display:flex;align-items:center;justify-content:center;gap:10px;transition:.16s}button:hover{color:var(--y);background:#fff2}button:active{scale:.97}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#hangar{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#06193380,transparent 24%,transparent 57%,#04142742 72%,#031226ef),linear-gradient(100deg,#05254966,transparent 42%)}button,.panel{pointer-events:auto}
+header,footer,.row,nav,.tools,.brand{display:flex;align-items:center}
+header{position:relative;margin:0 var(--pad);height:10vh;min-height:64px;border-bottom:1px solid #fff4;justify-content:space-between}
+.brand{font-size:clamp(18px,1.56vw,28px);font-weight:1000;letter-spacing:2px;transform:skew(-10deg);gap:13px}
+.brand svg{width:3.6vw;height:auto}
+nav{gap:3vw;height:100%;position:absolute;left:50%;transform:translateX(-50%)}
+nav button{font-weight:bold;height:100%;padding:0 .6vw;letter-spacing:2px;position:relative}
+nav button:first-child{color:var(--y)}nav button:first-child:after{content:"";height:3px;background:var(--y);position:absolute;bottom:0;width:100%}
+.tools{gap:.65vw}.tools button,.round{height:42px;width:42px;border-radius:50%}
+aside{position:absolute;left:var(--pad);top:18%;text-shadow:0 2px 18px #0a264550}
+.eyebrow{color:var(--y);font:bold italic clamp(20px,2vw,36px) Arial;letter-spacing:1px}
+.slash{display:inline-block;transform:skew(-24deg);margin-right:12px;width:6px;height:.78em;background:currentColor;box-shadow:9px 0 currentColor,18px 0 currentColor;margin-left:5px;margin-right:27px}
+h1{font:1000 clamp(54px,5.65vw,112px)/1.14 "Microsoft YaHei";letter-spacing:5px;margin:7px 0 13px;transform:skew(-10deg)}
+.sub{font-size:clamp(14px,1.16vw,22px);letter-spacing:4px;font-weight:bold}
+#spec{margin-top:4vh;width:13vw;min-width:155px}
+.stat{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:14px;font-weight:bold}
+.track{flex:1;background:#09233f42;height:5px;transform:skew(-20deg);mask:repeating-linear-gradient(to right,black 0 8%,transparent 8% 10%)}
+.track i{background:white;height:100%;display:block}
+#views{position:absolute;right:var(--pad);top:44%;transform:translateY(-50%);display:grid;gap:12px}
+.round{background:#10294480;backdrop-filter:blur(14px);border:1px solid #fff6;width:46px;height:46px;position:relative}
+.round:hover,.round.on{background:#11283dce;color:var(--y);border-color:var(--y)}
+.round:hover:before{content:attr(aria-label);position:absolute;right:56px;width:max-content;background:#061929c9;color:white;font-size:13px;padding:8px 12px;border-radius:5px}
+footer{position:absolute;bottom:5.5vh;left:var(--pad);right:var(--pad);align-items:end;justify-content:space-between}
+.label{font-weight:bold;font-size:17px;gap:10px;margin-bottom:16px;letter-spacing:2px}
+.label svg{color:var(--y)}
+#loads,#islandRoutes{gap:1vw}#islandRoutes svg{fill:none;stroke:currentColor;stroke-width:3}.card{text-align:left;background:#081b33a8;border:1px solid #ffffff54;border-radius:8px;width:18vw;height:clamp(78px,10.2vh,114px);gap:1.1vw;position:relative;overflow:hidden;backdrop-filter:blur(12px)}
+.card.active{border:2px solid var(--y);background:linear-gradient(110deg,#8171368a,#152338bc)}
+.card.active:after{content:"✓";position:absolute;right:-1px;top:-1px;background:var(--y);clip-path:polygon(0 0,100% 0,100% 100%);color:#14212b;width:25px;height:24px;text-align:right;padding-right:2px;font:bold 15px Arial}
+.card svg{width:4.9vw;height:auto;stroke:none;fill:currentColor}
+.card b{font-size:clamp(15px,1.27vw,24px);letter-spacing:2px}
+.card small{display:block;color:#cfdeed;margin-top:8px;font-size:clamp(11px,.92vw,17px)}
+.card.active b,.card.active svg{color:var(--y)}
+#mission{justify-content:space-between;margin:0 auto 14px;font-weight:bold;letter-spacing:2px}
+#mission button{width:38px;height:32px}
+.primary{background:var(--y);color:#101f31;font-size:clamp(20px,1.7vw,34px);height:clamp(70px,9vh,98px);font-weight:1000;letter-spacing:4px;width:21vw;border-radius:7px;position:relative;overflow:hidden}
+.primary:hover{background:#ffea84;color:#071930}
+.primary svg{width:1.4em;height:1.4em;margin-right:.4vw}
+.primary:after{content:"";position:absolute;right:-8px;bottom:0;width:20%;height:100%;transform:skew(-26deg);background:repeating-linear-gradient(90deg,#aa7a102e 0 8px,transparent 8px 15px)}
+#hint{position:absolute;bottom:25%;left:50%;transform:translateX(-50%);gap:8px;text-shadow:0 1px 6px #02172e;font-size:13px;letter-spacing:2px}
+#hint svg{width:17px}
+[hidden]{display:none!important}#overlay{position:fixed;inset:0;background:#04142b8a;backdrop-filter:blur(9px);display:grid;place-items:center;z-index:4}
+.panel{width:min(480px,94vw);border:1px solid #ffffff42;background:linear-gradient(140deg,#203d59,#08182b);border-radius:14px;padding:32px;max-height:90vh;overflow:auto}
+h2{margin:0 0 22px;letter-spacing:3px}.panel p{display:flex;justify-content:space-between;line-height:1.7;border-bottom:1px solid #fff2;padding-bottom:9px;color:#d8ebff}.panel b{color:var(--y)}.panel button{height:48px;width:100%;font-size:17px;border-radius:5px;margin-top:12px;background-color:#ffffff14}.panel .primary{background-color:var(--y)}
+#hud{pointer-events:none}#pause{position:absolute;right:2%;top:3%}#touch{position:fixed;bottom:8%;right:3%;gap:12px;touch-action:none}#touch button{width:clamp(48px,8vw,62px);height:clamp(48px,8vw,62px);font-size:14px}#touch button:active{background:#a8791a}#touch{bottom:4%}
+@media(max-width:950px),(max-height:610px){body{--pad:3vw;font-size:13px}header{min-height:48px}#spec{display:none}.tools{gap:0}.tools button,.round{width:35px;height:35px}#views{gap:7px}.card{width:21.7vw;height:64px}.card b{font-size:14px}.card small{font-size:10px}.primary{height:58px;width:23vw;font-size:18px}#hint{display:none}h1{font-size:44px;margin:2px 0}.sub{font-size:12px}.label,#mission{margin-bottom:5px;font-size:14px}nav{gap:1vw}nav svg{display:none}footer{bottom:4%}}
+@media(max-width:680px) and (orientation:portrait){.brand{font-size:16px;gap:6px}.brand svg{width:30px}header{height:62px}nav{position:absolute;top:62px;height:40px;gap:18px;width:100%;justify-content:center}aside{top:16%}#views{top:22%;grid-template-columns:repeat(2,1fr)}footer{display:block;bottom:2%}.card{width:30.6vw;height:84px;flex-direction:column;text-align:center;gap:0}.card svg{width:48px}.card small{margin-top:3px}#action{display:flex;align-items:center;margin-top:14px}#mission{letter-spacing:0;flex:1}.primary{width:45vw;height:52px}.label{margin-bottom:9px}}
+#fleet{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:3.2vh;width:clamp(202px,16vw,280px)}
+#fleet button{display:grid;gap:3px;justify-items:center;padding:7px 2px;border-radius:5px;background:#081e37a3;border:1px solid #ffffff56;font-size:12px}
+#fleet button[aria-pressed=true]{color:var(--y);border-color:var(--y);background:#0a1e32c7}
+#fleet svg{stroke:none;fill:currentColor;width:32px;height:31px}
+#fleet button:hover{background:#163951}
+@media(max-height:610px),(max-width:950px){#fleet{width:156px;margin-top:12px}#fleet svg{width:24px;height:22px}}
+@media(max-height:485px){#fleet{width:116px;grid-template-columns:repeat(2,1fr)}#fleet svg{display:none}#fleet button{padding:4px}}
+@media(orientation:portrait){#fleet{width:195px;margin-top:9px}#fleet button{padding:4px 0}}
+#raceLink{width:auto;white-space:nowrap;height:34px;font-weight:bold;color:#ffeeb3;letter-spacing:1px;font-size:14px;border-radius:20px;background:#12294475;padding:8px 15px;border:1px solid #ffda4777}
+#raceLink:hover,#raceLink.active{background:#ffcd65;color:#162030}
+#routes{gap:1vw}#routes .card svg{fill:none;stroke-width:2;stroke:currentColor}
+#photoTools{position:fixed;bottom:5%;width:100%;justify-content:center;gap:8px;pointer-events:none}
+#photoTools button{font-size:14px;border-radius:24px;padding:12px 17px;background:#0c233ae0;border:1px solid #ffffff70}
+#photoTools #savePic{background:var(--y);color:#12283d;font-weight:bold}
+@media(max-width:1100px){#raceLink{position:absolute;right:0;top:110%;font-size:12px;padding:5px 10px}}
+@media(max-width:680px) and (orientation:portrait){#raceLink{top:14px;right:30%;height:29px;padding:4px 7px}#routes .card svg{width:40px;height:29px}}
+#detail{display:inline-flex;vertical-align:middle;border:1px solid #ffffff85;color:white;border-radius:5px;padding:4px 9px;background:#0a1c3080;font:600 12px "Microsoft YaHei";margin-left:10px;letter-spacing:1px}
+#detail.on{color:var(--y);border-color:#ffda47bb}
+#duel{font-size:13px;padding:5px 11px;letter-spacing:1px;border-radius:5px;background:#061b31b8;color:#ffe398;border:1px solid #ffe39880}
+#duel svg{width:16px;height:16px}
+#duel:hover{background:#112c47}
+#duel[data-active=true]{color:#8fffe9;border-color:#8fffe9;background:#092a3be6}
+#dropHint{position:fixed;inset:16px;z-index:20;background:#06192cdc;border:2px dashed #ffda47;border-radius:18px;display:grid;place-items:center;font-size:24px;font-weight:bold;pointer-events:none}
+#panel .note{line-height:1.75;font-size:14px;color:#c6dcec;margin:14px 0}
+#panel .compare{background:#06172c77;border:1px solid #89ddff55;border-radius:9px;margin-bottom:16px;padding:13px 18px}
+#panel .compare p{margin:5px 0 0;border:0;padding:0}
+#panel .compare b{color:#8fffe9;font-variant-numeric:tabular-nums}
+#panel .compare strong{font-size:26px;letter-spacing:1px;color:#ffdf79}
+#panel .compare small{display:block;font-size:12px;color:#c6dcec;letter-spacing:2px}
+#panel .hint-error{color:#ffbb91}
+@media(max-height:680px){#panel{padding:18px 24px}#panel p,#panel .note{margin:5px 0;padding-bottom:3px}#panel button{height:40px;margin-top:8px}}
+@media(max-width:680px){#duel{font-size:11px;letter-spacing:0;padding:5px 8px;gap:4px}}
+#panel.voyage{width:min(718px,95vw)}
+.album{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.album figure{margin:0;flex:1;min-width:110px;position:relative}
+.album img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:6px;display:block}
+.album figcaption{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#051b31e3);padding:21px 5px 6px;font-size:12px;text-align:center}
+#panel .landmark{font-size:15px;color:#c6dcec;line-height:1.7}
+#mission #mode{width:auto;min-width:106px;font-weight:800;letter-spacing:1px;gap:7px}
+#mode:after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+nav{gap:clamp(12px,2vw,30px)}
+#panel.board{width:min(980px,94vw);padding:clamp(16px,3vw,36px);background:linear-gradient(135deg,#173451f5,#091629fa)}
+.board .board-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px}
+.board-top h2{margin:0}
+.board .board-top button{width:34px;height:34px;margin:0;font-size:22px}
+.board-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.board-grid button.route-option{display:block;grid-column:span 2;height:auto;position:relative;overflow:hidden;text-align:left;border-radius:9px;padding:0;margin:0;background:#071628;border:1px solid #90bde733}
+
+.board-grid .route-option:is(:focus-visible,:hover,[aria-pressed=true]){border-color:var(--y);color:var(--y)}
+.route-option img{display:block;width:100%;height:clamp(119px,18vh,180px);object-fit:cover;transition:transform .25s}
+.route-option:hover img{transform:scale(1.03)}
+.route-option span{padding:12px 15px 15px;display:block;font-size:18px;letter-spacing:1px;font-weight:bold}
+.route-option small{display:block;color:#bad0e3;font-weight:normal;font-size:13px;line-height:1.6;letter-spacing:0;margin-top:5px}
+.route-option em{position:absolute;top:10px;left:10px;background:#09203bc9;font-size:12px;letter-spacing:1px;font-style:normal;padding:4px 9px;border-radius:4px;color:#ebf6ff}
+.route-option[aria-pressed=true] em{background:var(--y);color:#112339}
+@media(max-width:1050px){nav{gap:8px}nav button{letter-spacing:1px;gap:5px}}
+@media(max-width:730px){.board-grid{display:flex;flex-direction:column;gap:9px}.board-grid button.route-option{display:flex;justify-content:start}.route-option img{width:34%;height:96px}.route-option span{padding:9px;font-size:15px}.route-option small{font-size:12px}.route-option em{display:none}.board .board-top{margin-bottom:15px}#mission #mode{min-width:80px;font-size:13px}}
+@media(max-width:680px) and (orientation:portrait){nav{gap:16px}#mission button:not(#mode){width:28px}}
+#paintBar{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:4vh;border-radius:12px;background:linear-gradient(110deg,#0a1d33de,#112b44f5);padding:17px 22px 12px;border:1px solid #d9f4ff44;box-shadow:0 10px 35px #02142d59}
+#paintLabel{font-weight:400;font-size:12px;letter-spacing:1px;color:#cad6e5}
+#paintDone{position:absolute;right:18px;top:11px;color:var(--y);padding:6px 10px;letter-spacing:1px}
+#palette{display:grid;grid-template-columns:repeat(6,clamp(75px,7.5vw,121px));gap:11px}
+#palette button{border-radius:5px;display:grid;grid-template-columns:1fr;gap:6px;padding:4px;border:1px solid transparent;color:#d5e0e9;font-size:13px;letter-spacing:2px}
+#palette button[aria-pressed=true]{background:#ffffff16;color:var(--y);border-color:var(--y)}
+#palette i{height:clamp(32px,4.5vh,55px);border-radius:3px;box-shadow:inset 0 0 8px #0b142d25}
+@media(max-width:680px){#palette{grid-template-columns:repeat(3,1fr);gap:6px}#paintBar{width:92%;bottom:2vh;padding:12px}#paintBar .label{margin-bottom:12px}#paintDone{font-size:12px;top:7px;right:8px}}
+@media(max-height:525px) and (orientation:landscape){#views{gap:4px}#views .round{width:29px;height:29px}#views svg{width:17px}#palette i{height:20px}#paintBar{padding:9px 13px;bottom:2vh}#paintDone{top:3px}#palette{grid-template-columns:repeat(6,1fr)}#paintBar{width:85%}}
+@media(max-width:680px) and (orientation:portrait){#views{grid-template-columns:repeat(3,1fr)}}
+#panel.logbook{width:min(815px,95vw);padding:24px 29px}
+.logbook h2{margin-bottom:14px}
+.journal-head,.journal-metrics,.journal-courses,.journal-locations,.badge{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.journal-head{padding:15px 20px;background:linear-gradient(110deg,#285478,#142a4288);border-radius:9px}
+.logbook small{display:block;color:#b8cbdb;letter-spacing:.5px;font-size:12px;line-height:1.6}
+.journal-head strong{display:block;color:#ffe184;font-size:25px;margin-top:4px;letter-spacing:3px}
+.wings{display:flex;gap:6px;transform:skew(-22deg);margin-right:12px}
+.wings i{height:32px;width:15px;background:#ffffff29}
+.wings i.earned{background:var(--y)}
+.journal-metrics,.journal-courses{padding:13px 0}
+.journal-metrics div,.journal-courses div{flex:1;text-align:center}
+.journal-metrics strong,.journal-courses strong{font-size:16px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.journal-badges{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.badge{padding:9px 12px;background:#081c3185;border:1px solid #ffffff13;border-radius:7px;color:#b0c6d8}
+.badge div{flex:1}.badge svg{width:28px;height:28px}
+.badge span{font-size:12px;font-weight:bold}
+.badge.earned{color:#ffdf72;background:linear-gradient(100deg,#634f224f,#102838);border-color:#ffda4747}
+.journal-locations{flex-wrap:wrap;justify-content:center;padding:16px 0 5px}
+.journal-locations span{font-size:12px;color:#9bb1c5;border:1px dashed #90a9c05c;border-radius:4px;padding:5px 10px}
+.journal-locations .seen{color:#8fffe9;background:#61ebcb18;border-style:solid}
+.journal-courses{border-top:1px solid #ffffff2e;color:#ffdf72}
+.unlocked{padding:10px 14px;background:#ffcf4f16;color:#ffdf72;border-radius:7px;line-height:1.6;margin:10px 0;font-size:14px}
+@media(max-width:645px){#panel.logbook{padding:16px}.journal-badges{grid-template-columns:1fr}.journal-metrics{display:grid;grid-template-columns:1fr 1fr}.journal-courses strong{font-size:13px}}
+@media(min-width:646px) and (max-height:880px){
+ #panel.logbook{padding:17px 24px;max-height:96vh}
+ .logbook h2{margin-bottom:8px;font-size:20px}
+ .journal-head{padding:10px 15px}.journal-head strong{font-size:20px;margin-top:1px}
+ .journal-metrics,.journal-courses{padding:8px 0}
+ .badge{padding:6px 10px}.badge small{font-size:11px}
+ .journal-locations{padding:10px 0 2px}
+ #panel.logbook button{height:39px;margin-top:6px}
+}
+#touchView{position:fixed;top:3%;right:calc(2% + 51px);height:42px;gap:7px;touch-action:none}
+#touch[hidden]+#touchView{display:none}
+#touchView .round{width:45px;height:40px;white-space:nowrap;font-size:13px;border-radius:13px;background:#071c34af}
+#touchView button:focus-visible{outline:2px solid var(--y)}
+#touchView .round:active{color:var(--y)}
+@media(pointer:coarse){#pause{width:42px;height:42px}#touch{gap:7px;right:2%}.round:hover:before{display:none}#touchView .round:hover{color:white}#touch button{user-select:none;touch-action:none}#view{-webkit-touch-callout:none}}
+@media(pointer:coarse) and (max-width:355px){#touchView{top:65px}}
+.journal-courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
+.journal-courses div:nth-child(n+4) strong{color:#8fffe9}
+.splits{padding:10px;background:#04182b99;border-radius:8px;text-align:center}
+.splits small{color:#c4d5e5;font-size:12px}.gates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;margin-bottom:5px;justify-items:center}
+.gates svg{height:26px;width:min(26px,100%)}
+.sections{display:flex;justify-content:space-around;margin-top:6px}
+.sections strong,.sections em{display:block;margin-top:2px;font-size:15px;font-style:normal;font-variant-numeric:tabular-nums}
+.sections .ahead{color:#91f6dd}.sections .behind{color:#ffa989}
+#panel.result{width:min(640px,95vw);padding:21px 25px;max-height:95vh}
+.result h2{font-size:22px;margin-bottom:12px}
+.result .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin:12px 0}
+.result .results-grid p{margin:0;font-size:14px;padding:4px 0}
+.result .results-grid p:first-child{grid-column:1/-1}
+.result .note{margin:6px 0}
+#panel.result button{margin-top:8px;height:42px}
+@media(max-width:530px){.result .results-grid{display:block}#panel.result{padding:16px}}
+</style>
+<canvas id="view"></canvas>
+<div id="hangar">
+<header><div class="brand"><svg viewBox="0 0 66 44" style="stroke:none"><path fill="white" d="M0 6L27 16 33 0 39 16 66 6 51 23 37 27 33 43 29 27 15 23Z"/><path fill="#ffda47" d="M9 25L25 30 28 39 16 34M57 25L41 30 38 39 50 34"/></svg>苍穹前线</div>
+<nav><button data-i="jet" id="home">机库</button><button id="missions" data-i="stack">任务</button><button data-i="medal" id="records">战绩</button><button data-i="book" id="guide">操作指南</button></nav>
+<div class="tools"><button id="raceLink">落日竞速</button><button id="sound" title="声音" data-i="mute"></button><button id="settings" title="设置" data-i="gear"></button><button id="full" title="全屏" data-i="full"></button></div></header>
+<aside><div class="eyebrow"><i class="slash"></i><span id="serial">CF-01</span><button hidden id="detail" title="切换高清与经典机体"></button></div><h1>苍蛙</h1><div class="sub">双发隐身战斗机</div><div id="spec"></div><div id="fleet" aria-label="选择飞机"></div></aside>
+<div id="views"><button class="round" id="rotate" aria-label="自动旋转" data-i="rotate"></button><button class="round" id="paint" aria-label="机体涂装" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 16c-3 0-2 4-4 5 6 1 8-2 7-4l-3-1ZM8 13 18 3q3-2 3 1L11 15M9 12l3 2"/></svg></button><button class="round" id="cockpit" aria-label="查看座舱" data-i="pilot"></button><button class="round" id="bay" aria-label="开合弹仓" data-i="bay"></button><button class="round" id="reset" aria-label="恢复视角" data-i="reset"></button></div>
+<div id="hint" class="row" data-i="mouse">拖动旋转 · 滚轮缩放</div>
+<section id="paintBar" hidden><div class="label row">机体涂装 <span id="paintLabel"></span></div><div id="palette"></div><button id="paintDone">完成 ✓</button></section><footer><section><div class="label row" data-i="stack"><span id="loadTitle">作战挂载</span><button id="duel" hidden><svg viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 16V3m-5 8 5 5 5-5"/></svg><span id="duelTitle">好友挑战</span></button></div><div id="loads" class="row"></div><div id="routes" class="row" hidden></div><div id="islandRoutes" class="row" hidden></div></section>
+<section id="action"><div id="mission" class="row"><button data-i="left" id="prev"></button><button id="mode" aria-label="选择任务"></button><button data-i="right" id="next"></button></div><button class="primary" id="start" data-i="take">起飞出击</button></section></footer></div>
+<canvas hidden id="hud"></canvas><button hidden class="round" id="pause" data-i="pause"></button><div hidden id="touch" class="row"><button class="round" id="follow">跟随</button><button class="round" id="boost">加速</button><button class="round" id="shoot">机炮</button><button class="round" id="rocket">导弹</button></div>
+<div id="touchView" class="row"><button class="round" id="touchLevel">改平</button><button class="round" id="touchCamera">座舱</button></div>
+<div id="photoTools" hidden class="row"><button id="photoBack">返回</button><button id="photoReset">重置视角</button><button id="savePic">保存照片</button></div><input id="cardFile" hidden type="file" accept="image/png,.png"><div id="dropHint" hidden>松开导入挑战卡</div><div hidden id="overlay"><div class="panel" id="panel"></div></div>
+<script src="bundle.js"></script></html>
+

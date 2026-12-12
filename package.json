@@ -1,0 +1,20 @@
+{
+  "name": "skyfront",
+  "version": "1.0.0",
+  "description": "苍穹前线 · 可离线运行的 Three.js 飞行游戏",
+  "scripts": {
+    "test": "node verify.cjs",
+    "build": "node build.cjs",
+    "share": "node build.cjs && python share.py",
+    "regression": "node regression.cjs"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^24.43.1",
+    "three": "^0.180.0"
+  },
+  "private": true
+}

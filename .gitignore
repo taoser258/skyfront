@@ -1,0 +1,22 @@
+node_modules/
+previews/
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+# Reproducible exports
+/bundle.js
+/苍穹前线*.html
+/苍穹前线*.zip
+/*-CF??.glb
+/sky.png
+/*.jpg
+!/sky.jpg
+/artifacts/
+# Local research and design references
+/compare.cjs
+/2/
+/苍蛙_*.png
