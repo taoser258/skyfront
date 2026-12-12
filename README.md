@@ -4,7 +4,7 @@
 
 **穿过桥塔之间的第六道环，把这一趟飞行装进一张 PNG。**
 
-[下载轻量版](play/skyfront.html)　·　[挑一张对手卡](试飞挑战卡/挑战说明.md)　·　[飞行手册](docs/FLIGHT.md)　·　[开发与构建](#开发与构建)
+[下载轻量版](play/skyfront.html)　·　[下载高清版](play/skyfront-hd.html)　·　[挑一张对手卡](试飞挑战卡/挑战说明.md)　·　[飞行手册](docs/FLIGHT.md)　·　[开发与构建](#开发与构建)
 
 ![苍蛙低空掠过晴岚群岛，前方是朱鹭大桥和竞速环](docs/images/strait.jpg)
 
@@ -16,8 +16,8 @@
 
 ## 现在就飞
 
-1. 在 GitHub 打开 [skyfront.html](play/skyfront.html)，点 **Download raw file** 下载原文件。也可以下载仓库 ZIP，解压后打开 `play/skyfront.html`。
-2. 用支持 WebGL 2 的 Edge 或 Chrome 打开。轻量版约 2 MB，无需安装依赖。想近看高清机体，可以[自行构建高清版](#开发与构建)。
+1. 选择 [轻量版（约 2 MB）](play/skyfront.html) 或 [高清版（约 33 MB）](play/skyfront-hd.html)，在 GitHub 文件页点击 **Download raw file** 下载。也可以下载整个仓库的 ZIP，解压后在 `play/` 里选择对应的 HTML。
+2. 用支持 WebGL 2 的 Edge 或 Chrome 打开下载的文件。两个版本都无需安装，高清版额外内嵌四架高精度机体。
 3. 在机库左侧选飞机，点右侧的画笔换涂装，再点顶部 **任务**。如果不知道从哪开始，选「海岛巡礼 → 全岛巡礼」，按住 <kbd>T</kbd> 试飞。
 
 > 鼠标后拉抬头，前推低头。松手后飞机会保持姿态。第一次把世界飞倒过来？按住 <kbd>X</kbd> 改平。按 <kbd>P</kbd> 暂停并释放鼠标。
